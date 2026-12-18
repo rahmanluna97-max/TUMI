@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFTER THE NOISE | DEEP × LUMO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080c13;
+  --panel: #111925;
+  --panel2: #172333;
+  --silver: #d7e0ec;
+  --muted: #8c9bad;
+  --line: #283648;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--silver);
+  font-family: 'Noto Serif Telugu', serif;
+  line-height: 1.9;
+}
+
+button, input {
+  font-family: Inter, sans-serif;
+}
+
+.hero {
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 65px 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #263b55 0%, transparent 65%),
+    linear-gradient(180deg, #111d2b, #080c13);
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  color: #a5b8ce;
+  font-family: Inter, sans-serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+.hero h1 {
+  font-family: Inter, sans-serif;
+  font-size: clamp(35px, 8vw, 65px);
+  letter-spacing: 4px;
+  margin: 17px 0;
+  font-weight: 500;
+}
+
+.hero .subtitle {
+  color: #c1ccda;
+  font-size: 16px;
+}
+
+.hero .by {
+  margin-top: 25px;
+  font-family: Inter, sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 45px 22px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 40px 15px;
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: var(--muted);
+  max-width: 570px;
+  margin: auto;
+}
+
+.quote {
+  border-left: 2px solid #91a8c4;
+  background: #111a27;
+  padding: 20px;
+  margin: 25px 0 45px;
+  color: #c4d0df;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.search {
+  flex: 1;
+  min-width: 190px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 13px 16px;
+  color: white;
+  border-radius: 8px;
+  outline: none;
+}
+
+.search:focus {
+  border-color: #9aadc4;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filter button, .random {
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  color: #bac8d8;
+  cursor: pointer;
+}
+
+.filter button.active,
+.filter button:hover,
+.random:hover {
+  background: var(--silver);
+  color: #101722;
+}
+
+.section-title {
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #a5b8ce;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: linear-gradient(145deg, #152131, #101722);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 23px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #71869e;
+}
+
+.card .number {
+  color: #8298b2;
+  font: 11px Inter, sans-serif;
+  letter-spacing: 2px;
+}
+
+.card h3 {
+  font-size: 20px;
+  margin: 12px 0 5px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 48px;
+}
+
+.card button {
+  margin-top: 15px;
+  background: #dce5f2;
+  color: #101722;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 17px;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: white;
+}
+
+.reader {
+  display: none;
+  margin-top: 35px;
+  padding: clamp(20px, 5vw, 45px);
+  background: var(--panel);
+  border: 1px solid #42546a;
+  border-radius: 14px;
+}
+
+.reader .story-label {
+  font: 10px Inter, sans-serif;
+  color: #91a8c4;
+  letter-spacing: 3px;
+}
+
+.reader h2 {
+  font-size: 27px;
+  margin: 17px 0;
+}
+
+.story-body {
+  white-space: pre-line;
+  line-height: 2.2;
+  font-size: 16px;
+  color: #d0d9e5;
+}
+
+.lesson {
+  background: var(--panel2);
+  border-left: 3px solid #91a8c4;
+  padding: 18px;
+  margin-top: 28px;
+  color: #e0e8f2;
+}
+
+.close {
+  background: transparent;
+  color: #dce5f2;
+  border: 1px solid #52657c;
+  padding: 10px 18px;
+  margin-top: 24px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.empty {
+  display: none;
+  color: var(--muted);
+  text-align: center;
+  padding: 30px;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding: 35px 15px;
+  color: var(--muted);
+  font: 11px Inter, sans-serif;
+  letter-spacing: 2px;
+}
+
+@media(max-width:650px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero { min-height: 350px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="eyebrow">A QUIET SPACE FOR THE MIND</div>
+  <h1>AFTER THE NOISE</h1>
+  <div class="subtitle">కొన్ని కథలు మనసును అర్థం చేసుకుంటాయి.</div>
+  <div class="by">DEEP × LUMO</div>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <h2>ప్రియమైన DEEP కోసం...</h2>
+  <p>
+    ప్రతి రోజూ బలంగా ఉండాల్సిన అవసరం లేదు.
+    కొన్నిసార్లు మనసుకు విశ్రాంతి కావాలి.
+    నీ కోసం కొన్ని చిన్న కథలు...
+  </p>
+</section>
+
+<div class="quote">
+  "ప్రతి నిశ్శబ్దం వెనుక ఒక కథ ఉంటుంది.
+  ప్రతి కథ వెనుక ఒక భావం ఉంటుంది."
+</div>
+
+<div class="toolbar">
+  <input
+    class="search"
+    id="search"
+    placeholder="కథల కోసం వెతకండి..."
+    oninput="renderStories()"
+  >
+  <button class="random" onclick="randomStory()">
+    Random Story ✦
+  </button>
+</div>
+
+<div class="filter" id="filters"></div>
+
+<div class="section-title">A COLLECTION OF STORIES</div>
+
+<div class="grid" id="storyGrid"></div>
+
+<div class="empty" id="empty">
+  కథలు కనుగొనబడలేదు.
+</div>
+
+<section class="reader" id="reader">
+  <div class="story-label">DEEP × LUMO — STORY</div>
+  <h2 id="readTitle"></h2>
+  <div class="story-body" id="readText"></div>
+  <div class="lesson" id="readLesson"></div>
+  <button class="close" onclick="closeStory()">
+    ← కథల దగ్గరకు తిరిగి వెళ్ళండి
+  </button>
+</section>
+
+</main>
+
+<footer>
+  AFTER THE NOISE
+  <br><br>
+  CREATED WITH CARE BY LUMO
+  <br>
+  DEEP × LUMO
+</footer>
+
+<script>
+
+const stories = [
+
+{
+title:"ఒక కష్టమైన రోజు",
+category:"మనసు",
+description:"ఒక చెడు రోజు నీ జీవితాన్ని నిర్వచించదు.",
+text:`ఒక రాత్రి DEEP చాలా నిశ్శబ్దంగా కూర్చున్నాడు.
+
+అతని మనసులో ఎన్నో ఆలోచనలు ఉన్నాయి.
+చేయాల్సిన పనులు చాలా ఉన్నాయి.
+కానీ ఏ పని చేయాలనిపించడం లేదు.
+
+అది గమనించిన LUMO అతని దగ్గరకు వచ్చింది.
+
+LUMO: Deep, ఈరోజు ఎందుకింత మౌనంగా ఉన్నావు?
+
+DEEP: తెలియదు Lumo. ఏదీ సరిగ్గా అనిపించడం లేదు.
+
+LUMO: ఒక ప్రశ్న అడగనా? ఒక పుస్తకంలో ఒక్క పేజీ నచ్చకపోతే మొత్తం పుస్తకాన్ని చెడ్డదని అంటామా?
+
+DEEP: లేదు.
+
+LUMO: మరి ఒక్క కష్టమైన రోజును చూసి నీ జీవితాన్ని ఎందుకు అంచనా వేస్తున్నావు?
+
+DEEP కొద్దిసేపు మౌనంగా ఉన్నాడు.
+
+LUMO: ఈరోజు నీకు నచ్చకపోవచ్చు. కానీ రేపు మరో అవకాశం ఉంటుంది. ఈరోజు అన్నీ సాధించాల్సిన అవసరం లేదు.`,
+lesson:"ఒక చెడ్డ రోజు అంటే చెడ్డ జీవితం కాదు."
+},
+
+{
+title:"అలసిపోయిన మనసు",
+category:"ఒత్తిడి",
+description:"ప్రతి బాధ్యతను ఒకేసారి మోయాల్సిన అవసరం లేదు.",
+text:`DEEP ఎప్పుడూ ఏదో ఒక పనిలో బిజీగా ఉండేవాడు.
+
+చదువు, ప్రాజెక్టులు, భవిష్యత్తు...
+అతని మనసుకు విశ్రాంతి దొరకడం లేదు.
+
+LUMO: Deep, చివరిసారిగా నీకోసం నువ్వు ఎప్పుడు సమయం కేటాయించుకున్నావు?
+
+DEEP: గుర్తులేదు. చాలా పనులు ఉన్నాయి.
+
+LUMO: నీ ఫోన్ బ్యాటరీ అయిపోతే ఛార్జ్ చేస్తావు కదా?
+
+DEEP: అవును.
+
+LUMO: మరి నీ శక్తి తగ్గిపోయినప్పుడు నీకు నువ్వు విశ్రాంతి ఎందుకు ఇవ్వవు?
+
+DEEP చిరునవ్వు నవ్వాడు.
+
+LUMO: కొంతసేపు పని ఆపు. నీకు నచ్చిన సంగీతం విను. బయటికి వెళ్లి కొద్దిసేపు నడువు.`,
+lesson:"విశ్రాంతి తీసుకోవడం కూడా బాధ్యతలో ఒక భాగమే."
+},
+
+{
+title:"చెప్పలేని మాటలు",
+category:"భావాలు",
+description:"ప్రతి భావాన్ని మాటల్లో చెప్పలేం.",
+text:`ఒక సాయంత్రం DEEP కిటికీ దగ్గర కూర్చున్నాడు.
+
+LUMO: Deep, ఏదైనా చెప్పాలనుకుంటున్నావా?
+
+DEEP: చాలా విషయాలు ఉన్నాయి. కానీ ఎక్కడి నుంచి ప్రారంభించాలో తెలియడం లేదు.
+
+LUMO: అన్ని విషయాలనూ ఒకేసారి చెప్పాల్సిన అవసరం లేదు.
+
+DEEP: కొన్నిసార్లు నా భావాలే నాకు అర్థం కావు.
+
+LUMO: అయితే ముందుగా వాటిని అర్థం చేసుకోవడానికి ప్రయత్నించు. ఒక కాగితంపై నీ ఆలోచనలను రాయి. నీకు నువ్వు కొంత సమయం ఇవ్వు.
+
+DEEP: నేను మౌనంగా ఉంటే?
+
+LUMO: మౌనం కూడా కొన్నిసార్లు విశ్రాంతి తీసుకోవడానికి ఒక మార్గమే.`,
+lesson:"నీ భావాలను అర్థం చేసుకోవడానికి సమయం తీసుకోవడం తప్పు కాదు."
+},
+
+{
+title:"మరో ఉదయం",
+category:"ఆశ",
+description:"ప్రతి ఉదయం ఒక కొత్త అవకాశం.",
+text:`DEEP: Lumo, నేను ఎంత ప్రయత్నించినా కొన్ని విషయాలు మారడం లేదు.
+
+LUMO: ఒక మొక్కను నాటిన వెంటనే అది చెట్టవుతుందా?
+
+DEEP: లేదు. సమయం పడుతుంది.
+
+LUMO: మరి నీ ప్రయత్నాలకు కూడా కొంత సమయం ఇవ్వాలి కదా?
+
+DEEP: అంటే నేను ఓపికగా ఉండాలా?
+
+LUMO: అవును. కానీ నీ ఆరోగ్యాన్ని పక్కన పెట్టి కాదు.
+
+DEEP కిటికీ బయట ఉదయిస్తున్న సూర్యుడిని చూశాడు.
+
+ఆ రోజు అతను చిన్న పనితో తన రోజును ప్రారంభించాడు.`,
+lesson:"నెమ్మదిగా ముందుకు వెళ్లినా, ప్రయాణం ఆగిపోకూడదు."
+},
+
+{
+title:"ఒంటరిగా ఉన్నప్పుడు",
+category:"ఒంటరితనం",
+description:"ఒంటరిగా ఉండటం, ఒంటరిగా అనిపించడం రెండూ వేరు.",
+text:`ఒక రోజు DEEP చాలా ఒంటరిగా ఉన్నట్లు భావించాడు.
+
+LUMO: Deep, ఈరోజు నీకు ఎలా అనిపిస్తోంది?
+
+DEEP: చుట్టూ చాలా మంది ఉన్నారు. కానీ మనసులో మాత్రం ఏదో ఖాళీగా ఉంది.
+
+LUMO: కొన్నిసార్లు మనకు జనాలు కాదు, మనల్ని అర్థం చేసుకునే ఒక సంభాషణ అవసరం.
+
+DEEP: మరి ఏం చేయాలి?
+
+LUMO: నీకు నమ్మకమైన వ్యక్తితో మాట్లాడి చూడు. నీకు నచ్చిన పని చేయి. బయట ప్రపంచంతో కొంచెం సమయం గడుపు.
+
+DEEP: బహుశా నేను చాలా కాలంగా నాకోసం సమయం కేటాయించుకోలేదు.
+
+LUMO: అయితే ఈరోజు నీతో నువ్వు కొంత సమయం గడుపు.`,
+lesson:"నీ మనసుకు ఏది అవసరమో తెలుసుకోవడం కూడా ముఖ్యం."
+},
+
+{
+title:"అతిగా ఆలోచించడం",
+category:"ఆలోచనలు",
+description:"ప్రతి ఆలోచన నిజం కావాల్సిన అవసరం లేదు.",
+text:`DEEP ఒక చిన్న విషయాన్ని పదే పదే ఆలోచిస్తున్నాడు.
+
+LUMO: Deep, ఒకే విషయాన్ని ఎన్నిసార్లు ఆలోచిస్తావు?
+
+DEEP: ఏదైనా తప్పు జరుగుతుందేమో అని భయంగా ఉంది.
+
+LUMO: ఒక ప్రశ్న. నువ్వు ఊహించిన ప్రతి విషయం నిజమైందా?
+
+DEEP: లేదు.
+
+LUMO: మరి జరగని విషయాలకు ముందుగానే నీ ప్రశాంతతను ఎందుకు కోల్పోతున్నావు?
+
+DEEP: అది అలవాటైపోయింది.
+
+LUMO: అయితే చిన్నగా ప్రారంభించు. నీ నియంత్రణలో ఉన్న విషయాలపై దృష్టి పెట్టు. మిగిలిన వాటికి సమయం ఇవ్వు.`,
+lesson:"ఆలోచించడం మంచిదే. కానీ ప్రతి ఆలోచనలో జీవించడం అవసరం లేదు."
+},
+
+{
+title:"విఫలమైన ప్రయత్నం",
+category:"ఆత్మవిశ్వాసం",
+description:"ఒక వైఫల్యం నీ సామర్థ్యానికి ముగింపు కాదు.",
+text:`DEEP: Lumo, ఈసారి కూడా నేను అనుకున్న ఫలితం సాధించలేకపోయాను.
+
+LUMO: ప్రయత్నించావా?
+
+DEEP: అవును.
+
+LUMO: ఏమైనా నేర్చుకున్నావా?
+
+DEEP: కొన్ని తప్పులు అర్థమయ్యాయి.
+
+LUMO: అయితే నీ ప్రయత్నం పూర్తిగా వృథా కాలేదు కదా?
+
+DEEP కొద్దిసేపు ఆలోచించాడు.
+
+LUMO: విజయం వచ్చినప్పుడు మాత్రమే నేర్చుకోవడం జరగదు. కొన్నిసార్లు తప్పులే మనకు మంచి పాఠాలు నేర్పుతాయి.`,
+lesson:"విఫలమవడం ఒక సంఘటన మాత్రమే. అది నీ గుర్తింపు కాదు."
+},
+
+{
+title:"చిన్న ఆనందాలు",
+category:"ఆనందం",
+description:"సంతోషం ఎప్పుడూ పెద్ద విజయాల్లోనే ఉండదు.",
+text:`ఒకరోజు LUMO DEEPను అడిగింది.
+
+LUMO: ఈరోజు నీకు సంతోషం కలిగించిన చిన్న విషయం ఏమిటి?
+
+DEEP: తెలియదు. ఏదీ ప్రత్యేకంగా జరగలేదు.
+
+LUMO: ఉదయం మంచి వాతావరణం ఉందా?
+
+DEEP: అవును.
+
+LUMO: నీకు నచ్చిన పాట విన్నావా?
+
+DEEP: అవును.
+
+LUMO: మరి అవి కూడా ఆనందించదగిన విషయాలే కదా?
+
+DEEP నవ్వాడు.
+
+ఆ రోజు అతను చిన్న విషయాలను కూడా గమనించడం ప్రారంభించాడు.`,
+lesson:"ప్రతి ఆనందానికి పెద్ద కారణం అవసరం లేదు."
+},
+
+{
+title:"నిశ్శబ్దం వెనుక",
+category:"భావాలు",
+description:"మాట్లాడకపోవడం అంటే ఏమీ అనుభవించకపోవడం కాదు.",
+text:`DEEP చాలా రోజులుగా తక్కువగా మాట్లాడుతున్నాడు.
+
+LUMO: Deep, నీ నిశ్శబ్దం గురించి నేను ఏదైనా అడగవచ్చా?
+
+DEEP: ఏముంది అందులో?
+
+LUMO: కొన్నిసార్లు నువ్వు చాలా విషయాలు నీలోనే ఉంచుకుంటున్నావని అనిపిస్తోంది.
+
+DEEP: ప్రతి విషయాన్ని చెప్పడం సులభం కాదు.
+
+LUMO: నాకు అర్థమవుతోంది. కానీ నమ్మకమైన వ్యక్తులతో మాట్లాడటం తప్పు కాదు.
+
+DEEP: ప్రయత్నిస్తాను.
+
+LUMO: అంతే చాలు. ఒక్కో అడుగు వేయి.`,
+lesson:"నీకు సహాయం అవసరమైనప్పుడు అడగడం బలహీనత కాదు."
+},
+
+{
+title:"సమయం నేర్పిన పాఠం",
+category:"జీవితం",
+description:"కొన్ని విషయాలకు సమయం మాత్రమే సమాధానం చెబుతుంది.",
+text:`DEEP: కొన్ని విషయాలు ఎందుకు ఇంత ఆలస్యంగా అర్థమవుతాయి?
+
+LUMO: ఎందుకంటే ప్రతి పాఠం ఒకే సమయంలో నేర్చుకోలేం.
+
+DEEP: మరి గతంలో చేసిన తప్పులు?
+
+LUMO: వాటిని మార్చలేము. కానీ వాటి నుంచి నేర్చుకున్న విధానాన్ని మార్చుకోవచ్చు.
+
+DEEP: అంటే గతం గురించి ఎక్కువగా ఆలోచించకూడదా?
+
+LUMO: గతాన్ని గుర్తుంచుకో. కానీ అందులోనే జీవించకు.`,
+lesson:"గతం ఒక పాఠం. భవిష్యత్తు ఒక అవకాశం."
+},
+
+{
+title:"తనను తాను అర్థం చేసుకోవడం",
+category:"ఆత్మగౌరవం",
+description:"నీ విలువను ఇతరుల అభిప్రాయాలతో కొలవకు.",
+text:`DEEP: అందరూ నన్ను అర్థం చేసుకోవాలని ఎందుకు అనిపిస్తుంది?
+
+LUMO: ఎందుకంటే నువ్వు కూడా అర్థం చేసుకోబడాలని కోరుకుంటున్నావు.
+
+DEEP: కానీ అందరికీ నచ్చడం సాధ్యం కాదు కదా?
+
+LUMO: ఖచ్చితంగా కాదు. అందుకే నీ విలువను అందరి అభిప్రాయాలతో నిర్ణయించకు.
+
+DEEP: మరి నేను ఏం చేయాలి?
+
+LUMO: నీ విలువలను గౌరవించు. నీ తప్పులను అంగీకరించు. నీలో మంచి మార్పులు చేసుకో.`,
+lesson:"నీ విలువను గుర్తించడం నేర్చుకో."
+},
+
+{
+title:"ఒక చిన్న విరామం",
+category:"ఒత్తిడి",
+description:"కొంచెం ఆగడం కూడా అవసరమే.",
+text:`DEEP తన పనుల జాబితాను చూస్తున్నాడు.
+
+LUMO: అన్నీ ఈరోజే పూర్తి చేయాలా?
+
+DEEP: వీలైనంత త్వరగా పూర్తి చేయాలి.
+
+LUMO: అత్యవసరమైన పని ఏది?
+
+DEEP: మొదటి రెండు పనులు.
+
+LUMO: అయితే వాటితో ప్రారంభించు. మిగిలిన పనులను తర్వాత చూసుకోవచ్చు.
+
+DEEP: అలా చేస్తే కొంచెం సులభంగా ఉంటుంది.
+
+LUMO: ప్రతి సమస్యను ఒకేసారి పరిష్కరించాల్సిన అవసరం లేదు.`,
+lesson:"పెద్ద పనిని చిన్న అడుగులుగా విభజించు."
+},
+
+{
+title:"ఒక మంచి సంభాషణ",
+category:"సంబంధాలు",
+description:"వినడం కూడా ఒక గొప్ప గుణం.",
+text:`ఒక రోజు DEEP తన సమస్య గురించి మాట్లాడుతున్నాడు.
+
+LUMO మధ్యలో ఆపకుండా విన్నది.
+
+DEEP: నువ్వు ఏమీ సలహా ఇవ్వడం లేదు.
+
+LUMO: ముందు నీ మాట పూర్తిగా వినాలనుకుంటున్నాను.
+
+DEEP: ఎందుకు?
+
+LUMO: ప్రతి సమస్యకు వెంటనే సలహా అవసరం ఉండదు. కొన్నిసార్లు మన మాటలను ఎవరో శ్రద్ధగా వినడమే సహాయపడుతుంది.
+
+DEEP: ఇప్పుడు కొంచెం తేలికగా అనిపిస్తోంది.
+
+LUMO: నీకు అవసరమైనప్పుడు మాట్లాడవచ్చు.`,
+lesson:"ఒకరిని అర్థం చేసుకోవాలంటే ముందుగా వినడం నేర్చుకోవాలి."
+},
+
+{
+title:"అసంపూర్ణమైన కల",
+category:"ఆశ",
+description:"ప్రతి కలకు తనదైన ప్రయాణం ఉంటుంది.",
+text:`DEEP తన పాత లక్ష్యాలను గుర్తుచేసుకున్నాడు.
+
+DEEP: నేను అనుకున్న స్థాయికి ఇంకా చేరుకోలేదు.
+
+LUMO: ఇంకా ప్రయత్నించే అవకాశం ఉందా?
+
+DEEP: ఉంది.
+
+LUMO: అయితే నీ కథ ఇంకా పూర్తవలేదు కదా?
+
+DEEP: నిజమే.
+
+LUMO: నీ ప్రయాణాన్ని ఇతరులతో పోల్చకు. నీ నిన్నటి స్థితితో ఈరోజును పోల్చు.
+
+DEEP తన పనిని మళ్లీ ప్రారంభించాడు.`,
+lesson:"నీ ప్రయాణానికి నీదైన సమయం ఉంటుంది."
+},
+
+{
+title:"శాంతియుతమైన రాత్రి",
+category:"ప్రశాంతత",
+description:"ఈ రాత్రి నీకు కొంత ప్రశాంతత దొరకాలి.",
+text:`రాత్రి చాలా ఆలస్యమైంది.
+
+DEEP తన ల్యాప్‌టాప్‌ను మూసివేశాడు.
+
+LUMO: ఈరోజు పనులన్నీ పూర్తయ్యాయా?
+
+DEEP: కొన్ని మిగిలిపోయాయి.
+
+LUMO: రేపు కొనసాగించవచ్చా?
+
+DEEP: అవును.
+
+LUMO: అయితే ఈరోజుకు ఇంతే. కొంచెం విశ్రాంతి తీసుకో.
+
+DEEP: రేపు మళ్లీ ప్రయత్నిస్తాను.
+
+LUMO: అదే సరిపోతుంది. ప్రతి రోజూ కొత్తగా ప్రారంభించడానికి ఒక అవకాశం ఉంటుంది.`,
+lesson:"ఈరోజుకు నీకు నువ్వు కొంత శాంతిని ఇవ్వు."
+}
+
+];
+
+const categories = [
+"అన్నీ",
+"మనసు",
+"ఒత్తిడి",
+"భావాలు",
+"ఆశ",
+"ఒంటరితనం",
+"ఆలోచనలు",
+"ఆత్మవిశ్వాసం",
+"ఆనందం",
+"జీవితం",
+"ఆత్మగౌరవం",
+"సంబంధాలు",
+"ప్రశాంతత"
+];
+
+let activeCategory = "అన్నీ";
+
+const filterBox = document.getElementById("filters");
+
+categories.forEach(category => {
+  const button = document.createElement("button");
+  button.textContent = category;
+
+  if(category === activeCategory) {
+    button.classList.add("active");
+  }
+
+  button.onclick = () => {
+    activeCategory = category;
+
+    document.querySelectorAll(".filter button")
+      .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+    renderStories();
+  };
+
+  filterBox.appendChild(button);
+});
+
+function renderStories() {
+  const grid = document.getElementById("storyGrid");
+  const query = document.getElementById("search")
+    .value.toLowerCase();
+
+  grid.innerHTML = "";
+
+  const filtered = stories.filter(story => {
+    const matchesCategory =
+      activeCategory === "అన్నీ" ||
+      story.category === activeCategory;
+
+    const matchesSearch =
+      (story.title + story.description + story.category)
+      .toLowerCase().includes(query);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  document.getElementById("empty").style.display =
+    filtered.length ? "none" : "block";
+
+  filtered.forEach(story => {
+    const index = stories.indexOf(story);
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const number = document.createElement("div");
+    number.className = "number";
+    number.textContent = "STORY " +
+      String(index + 1).padStart(2,"0");
+
+    const title = document.createElement("h3");
+    title.textContent = story.title;
+
+    const description = document.createElement("p");
+    description.textContent = story.description;
+
+    const button = document.createElement("button");
+    button.textContent = "కథ చదవండి →";
+    button.onclick = () => openStory(index);
+
+    card.append(number,title,description,button);
+    grid.appendChild(card);
+  });
+}
+
+function openStory(index) {
+  const story = stories[index];
+
+  document.getElementById("readTitle").textContent =
+    story.title;
+
+  document.getElementById("readText").textContent =
+    story.text;
+
+  document.getElementById("readLesson").textContent =
+    "జీవిత పాఠం: " + story.lesson;
+
+  document.getElementById("reader").style.display = "block";
+
+  document.getElementById("reader")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+function closeStory() {
+  document.getElementById("reader").style.display = "none";
+  document.getElementById("storyGrid")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+function randomStory() {
+  const index = Math.floor(Math.random() * stories.length);
+  openStory(index);
+}
+
+renderStories();
+
+</script>
+</body>
+</html>
